@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veritas Vouch - Aid Tracker</title>
+<style>
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+  color: white;
+  min-height: 100vh;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 15px;
+  width: 22%;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-number {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  margin-top: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding-bottom: 10px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  font-size: 1rem;
+}
+
+input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.btn {
+  background: linear-gradient(to right, #4776E6, #8E54E9);
+  border: none;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  width: 100%;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 10px rgba(0,0,0,0.2);
+}
+
+.btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.biometric-scanner {
+  text-align: center;
+  margin: 20px 0;
+  padding: 20px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.fingerprint-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+.fingerprint-icon.scanning {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+#scanStatus {
+  font-size: 0.9rem;
+}
+
+.success {
+  color: #4CAF50;
+  font-weight: bold;
+}
+
+.recipient-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.recipient-info {
+  flex: 1;
+}
+
+.recipient-id {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.recipient-details {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.impact-badge {
+  background: linear-gradient(to right, #4CAF50, #8BC34A);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.proof-of-impact {
+  background: rgba(76, 175, 80, 0.1);
+  border: 1px solid rgba(76, 175, 80, 0.3);
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.proof-of-impact h4 {
+  margin-top: 0;
+  color: #4CAF50;
+}
+
+.proof-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.proof-detail {
+  margin-bottom: 10px;
+}
+
+.proof-detail-label {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  margin-bottom: 3px;
+}
+
+.proof-detail-value {
+  font-weight: 500;
+}
+
+.impact-statement {
+  background: rgba(255,255,255,0.1);
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 15px;
+  font-style: italic;
+  text-align: center;
+}
+
+/* Merchant verification section */
+.merchant-section {
+  margin-top: 20px;
+}
+
+.verification-result {
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 5px;
+  display: none;
+}
+
+.verification-success {
+  background: rgba(76, 175, 80, 0.2);
+  border: 1px solid rgba(76, 175, 80, 0.5);
+}
+
+.verification-error {
+  background: rgba(244, 67, 54, 0.2);
+  border: 1px solid rgba(244, 67, 54, 0.5);
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🌟 Veritas Vouch</h1>
+    <p>Transparent Aid Distribution with Biometric Identity Verification</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card"><div class="stat-number" id="totalDonations">$0</div><div class="stat-label">Total Donations</div></div>
+    <div class="stat-card"><div class="stat-number" id="totalRecipients">0</div><div class="stat-label">Recipients Served</div></div>
+    <div class="stat-card"><div class="stat-number" id="successRate">0%</div><div class="stat-label">Verification Rate</div></div>
+    <div class="stat-card"><div class="stat-number" id="verifiedTransactions">0</div><div class="stat-label">Verified Transactions</div></div>
+  </div>
+
+  <div class="dashboard">
+    <!-- Recipient Registration Card with Enhanced Biometric Visualization -->
+    <div class="card">
+      <h3>📱 Register New Recipient with Biometric ID</h3>
+      <div class="form-group"><label>Recipient Name</label><input type="text" id="recipientName" placeholder="Enter full name"></div>
+      <div class="form-group"><label>Location</label><input type="text" id="recipientLocation" placeholder="Current location"></div>
+      <div class="form-group"><label>Emergency Contact</label><input type="tel" id="emergencyContact" placeholder="Phone number"></div>
+      <div class="biometric-scanner">
+        <div class="fingerprint-icon" id="fingerprintIcon">👆</div>
+        <div id="scanStatus">Tap to scan biometric ID (fingerprint)</div>
+      </div>
+      <button class="btn" id="registerBtn" onclick="registerRecipient()">Register Recipient</button>
+    </div>
+
+    <!-- Aid Distribution Card -->
+    <div class="card">
+      <h3>📦 Distribute Aid</h3>
+      <div class="form-group"><label>Recipient ID</label><select id="recipientSelect"><option value="">Select recipient</option></select></div>
+      <div class="form-group"><label>Aid Type</label>
+        <select id="aidType">
+          <option value="">Select aid type</option>
+          <option value="food">Food Package ($25)</option>
+          <option value="medical">Medical Kit ($50)</option>
+          <option value="shelter">Shelter Kit ($100)</option>
+          <option value="water">Water Purification ($15)</option>
+          <option value="education">Education Supplies ($30)</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Quantity</label><input type="number" id="aidQuantity" min="1" value="1"></div>
+      <div class="form-group"><label>Distribution Agent</label><input type="text" id="agentName" placeholder="Agent name"></div>
+      <button class="btn" id="distributeBtn" onclick="distributeAid()">Distribute Aid</button>
+    </div>
+
+    <!-- Donation Card -->
+    <div class="card donation-form">
+      <h3>💰 Make Donation</h3>
+      <div class="form-group"><label>Donor Name</label><input type="text" id="donorName" placeholder="Your name"></div>
+      <div class="form-group"><label>Donation Amount</label><input type="number" id="donationAmount" min="1" placeholder="Amount in USD"></div>
+      <div class="form-group"><label>Target Campaign</label>
+        <select id="targetCampaign">
+          <option value="general">General Relief Fund</option>
+          <option value="medical">Medical Emergency</option>
+          <option value="education">Education Support</option>
+          <option value="shelter">Emergency Shelter</option>
+        </select>
+      </div>
+      <button class="btn" onclick="makeDonation()" style="background: rgba(255,255,255,0.2); border: 2px solid white;">Donate Now</button>
+    </div>
+
+    <!-- Distribution History Card -->
+    <div class="card recipients-list">
+      <h3>📋 Distribution History</h3>
+      <div id="distributionHistory">
+        <p style="text-align: center; color: #666; font-style: italic;">No distributions yet.</p>
+      </div>
+    </div>
+    
+    <!-- Merchant Verification Card -->
+    <div class="card">
+      <h3>✅ Merchant Verification</h3>
+      <p>Verify recipient identity and process aid redemption</p>
+      <div class="form-group"><label>Recipient ID</label><input type="text" id="verifyRecipientId" placeholder="Enter recipient ID"></div>
+      <div class="form-group"><label>Biometric ID</label><input type="text" id="verifyBiometricId" placeholder="Enter biometric ID"></div>
+      <div class="form-group"><label>Transaction ID</label><input type="text" id="verifyTransactionId" placeholder="Enter transaction ID"></div>
+      <button class="btn" onclick="verifyTransaction()">Verify & Process Transaction</button>
+      <div id="verificationResult" class="verification-result"></div>
+    </div>
+    
+    <!-- Proof of Impact Card -->
+    <div class="card">
+      <h3>🔍 View Proof of Impact</h3>
+      <p>View the impact of a specific transaction</p>
+      <div class="form-group"><label>Transaction ID</label><input type="text" id="proofTransactionId" placeholder="Enter transaction ID"></div>
+      <button class="btn" onclick="getProofOfImpact()">View Impact</button>
+      <div id="proofOfImpactResult"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Backend URL
+const API_URL = 'http://localhost:5000';
+
+// Aid types prices
+const aidTypes = {
+    'food': { name: 'Food Package', price: 25 },
+    'medical': { name: 'Medical Kit', price: 50 },
+    'shelter': { name: 'Shelter Kit', price: 100 },
+    'water': { name: 'Water Purification', price: 15 },
+    'education': { name: 'Education Supplies', price: 30 }
+};
+
+// Biometric scan simulation
+function simulateBiometricScan() {
+    const icon = document.getElementById('fingerprintIcon');
+    const status = document.getElementById('scanStatus');
+    const registerBtn = document.getElementById('registerBtn');
+
+    icon.classList.add('scanning');
+    status.textContent = 'Scanning biometric data...';
+    registerBtn.disabled = true;
+
+    setTimeout(() => {
+        const biometricId = 'BIO-' + Math.random().toString(36).substr(2, 8).toUpperCase();
+        icon.classList.remove('scanning');
+        icon.textContent = '✅';
+        status.innerHTML = `<span class="success">Biometric ID: ${biometricId}</span>`;
+        registerBtn.disabled = false;
+        registerBtn.dataset.biometricId = biometricId;
+    }, 2000);
+}
+
+document.getElementById('fingerprintIcon').addEventListener('click', simulateBiometricScan);
+
+// Register Recipient
+async function registerRecipient() {
+    const name = document.getElementById('recipientName').value;
+    const location = document.getElementById('recipientLocation').value;
+    const contact = document.getElementById('emergencyContact').value;
+    const biometricId = document.getElementById('registerBtn').dataset.biometricId;
+
+    if (!name || !location || !contact || !biometricId) {
+        alert('Fill all fields and complete biometric scan');
+        return;
+    }
+
+    const res = await fetch(`${API_URL}/recipients`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ name, location, contact, biometricId })
+    });
+    const data = await res.json();
+    alert(`Recipient Registered!\nID: ${data.recipient.id}`);
+
+    // Reset form
+    document.getElementById('recipientName').value = '';
+    document.getElementById('recipientLocation').value = '';
+    document.getElementById('emergencyContact').value = '';
+    document.getElementById('fingerprintIcon').textContent = '👆';
+    document.getElementById('scanStatus').textContent = 'Tap to scan biometric ID';
+    delete document.getElementById('registerBtn').dataset.biometricId;
+
+    fetchRecipients();
+    updateStats();
+}
+
+// Fetch recipients for dropdown
+async function fetchRecipients() {
+    const res = await fetch(`${API_URL}/recipients`);
+    const data = await res.json();
+    const select = document.getElementById('recipientSelect');
+    select.innerHTML = '<option value="">Select recipient</option>';
+    data.forEach(r => {
+        const option = document.createElement('option');
+        option.value = r.id;
+        option.textContent = `${r.name} (${r.id})`;
+        select.appendChild(option);
+    });
+}
+
+// Distribute Aid
+async function distributeAid() {
+    const recipientId = document.getElementById('recipientSelect').value;
+    const aidType = document.getElementById('aidType').value;
+    const quantity = parseInt(document.getElementById('aidQuantity').value);
+    const agentName = document.getElementById('agentName').value;
+
+    if (!recipientId || !aidType || !quantity || !agentName) {
+        alert('Fill all fields');
+        return;
+    }
+
+    const aid = aidTypes[aidType];
+    const totalValue = aid.price * quantity;
+
+    const res = await fetch(`${API_URL}/distributions`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ recipientId, aidType, aidName: aid.name, quantity, totalValue, agentName })
+    });
+    const data = await res.json();
+    alert(`Aid Distributed!\nNFT ID: ${data.distribution.impactNftId}`);
+
+    // Reset form
+    document.getElementById('recipientSelect').value = '';
+    document.getElementById('aidType').value = '';
+    document.getElementById('aidQuantity').value = '1';
+    document.getElementById('agentName').value = '';
+
+    fetchDistributionHistory();
+    updateStats();
+}
+
+// Make Donation
+async function makeDonation() {
+    const donorName = document.getElementById('donorName').value;
+    const amount = parseFloat(document.getElementById('donationAmount').value);
+    const campaign = document.getElementById('targetCampaign').value;
+
+    if (!donorName || !amount || amount <= 0) {
+        alert('Enter valid donation details');
+        return;
+    }
+
+    const res = await fetch(`${API_URL}/donations`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ donorName, amount, campaign })
+    });
+    const data = await res.json();
+    alert(`Donation Received!\nID: ${data.donation.id}`);
+
+    // Reset form
+    document.getElementById('donorName').value = '';
+    document.getElementById('donationAmount').value = '';
+    document.getElementById('targetCampaign').value = 'general';
+
+    updateStats();
+}
+
+// Fetch distribution history
+async function fetchDistributionHistory() {
+    const res = await fetch(`${API_URL}/distributions`);
+    const data = await res.json();
+    const historyDiv = document.getElementById('distributionHistory');
+
+    if (data.length === 0) {
+        historyDiv.innerHTML = '<p style="text-align:center;color:#666;font-style:italic;">No distributions yet.</p>';
+        return;
+    }
+
+    historyDiv.innerHTML = data.map(dist => `
+        <div class="recipient-item">
+            <div class="recipient-info">
+                <div class="recipient-id">${dist.recipientName} (${dist.recipientId})</div>
+                <div class="recipient-details">
+                    ${dist.quantity}x ${dist.aidName} - $${dist.totalValue}<br>Agent: ${dist.agentName} | ${new Date(dist.distributedAt).toLocaleDateString()}
+                </div>
+            </div>
+            <div class="impact-badge">${dist.status === 'redeemed' ? '✅ Verified' : '🔄 Pending'}</div>
+        </div>
+    `).join('');
+}
+
+// Verify Transaction (Merchant Verification)
+async function verifyTransaction() {
+    const recipientId = document.getElementById('verifyRecipientId').value;
+    const biometricId = document.getElementById('verifyBiometricId').value;
+    const transactionId = document.getElementById('verifyTransactionId').value;
+    const resultDiv = document.getElementById('verificationResult');
+    
+    if (!recipientId || !biometricId || !transactionId) {
+        alert('All fields are required');
+        return;
+    }
+    
+    try {
+        const res = await fetch(`${API_URL}/verify-transaction`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ recipientId, biometricId, transactionId })
+        });
+        
+        const data = await res.json();
+        
+        if (res.ok) {
+            resultDiv.innerHTML = `
+                <h4>✅ Transaction Verified Successfully</h4>
+                <p><strong>Recipient:</strong> ${data.verification.recipientName}</p>
+                <p><strong>Aid:</strong> ${data.verification.quantity}x ${data.verification.aidName}</p>
+                <p><strong>Value:</strong> $${data.verification.totalValue}</p>
+                <p><strong>Verified At:</strong> ${new Date(data.verification.verifiedAt).toLocaleString()}</p>
+            `;
+            resultDiv.className = 'verification-result verification-success';
+        } else {
+            resultDiv.innerHTML = `<h4>❌ Verification Failed</h4><p>${data.error}</p>`;
+            resultDiv.className = 'verification-result verification-error';
+        }
+    } catch (err) {
+        resultDiv.innerHTML = `<h4>❌ Error</h4><p>${err.message}</p>`;
+        resultDiv.className = 'verification-result verification-error';
+    }
+    
+    resultDiv.style.display = 'block';
+    updateStats();
+    fetchDistributionHistory();
+}
+
+// Get Proof of Impact
+async function getProofOfImpact() {
+    const transactionId = document.getElementById('proofTransactionId').value;
+    const resultDiv = document.getElementById('proofOfImpactResult');
+    
+    if (!transactionId) {
+        alert('Transaction ID is required');
+        return;
+    }
+    
+    try {
+        const res = await fetch(`${API_URL}/proof-of-impact/${transactionId}`);
+        const data = await res.json();
+        
+        if (res.ok) {
+            const proof = data.proofOfImpact;
+            resultDiv.innerHTML = `
+                <div class="proof-of-impact">
+                    <h4>Proof of Impact Receipt</h4>
+                    <div class="proof-details">
+                        <div class="proof-detail">
+                            <div class="proof-detail-label">Transaction ID</div>
+                            <div class="proof-detail-value">${proof.transactionId}</div>
+                        </div>
+                        <div class="proof-detail">
+                            <div class="proof-detail-label">Recipient</div>
+                            <div class="proof-detail-value">${proof.recipientName}</div>
+                        </div>
+                        <div class="proof-detail">
+                            <div class="proof-detail-label">Aid Provided</div>
+                            <div class="proof-detail-value">${proof.quantity}x ${proof.aidProvided}</div>
+                        </div>
+                        <div class="proof-detail">
+                            <div class="proof-detail-label">Value</div>
+                            <div class="proof-detail-value">$${proof.value}</div>
+                        </div>
+                        <div class="proof-detail">
+                            <div class="proof-detail-label">Location</div>
+                            <div class="proof-detail-value">${proof.location}</div>
+                        </div>
+                        <div class="proof-detail">
+                            <div class="proof-detail-label">Verified Date</div>
+                            <div class="proof-detail-value">${new Date(proof.verifiedAt).toLocaleDateString()}</div>
+                        </div>
+                    </div>
+                    <div class="impact-statement">${proof.impactStatement}</div>
+                </div>
+            `;
+        } else {
+            resultDiv.innerHTML = `<div class="verification-result verification-error"><h4>❌ Not Found</h4><p>${data.error}</p></div>`;
+        }
+    } catch (err) {
+        resultDiv.innerHTML = `<div class="verification-result verification-error"><h4>❌ Error</h4><p>${err.message}</p></div>`;
+    }
+}
+
+// Update stats
+async function updateStats() {
+    const res = await fetch(`${API_URL}/stats`);
+    const data = await res.json();
+
+    document.getElementById('totalDonations').textContent = `$${data.totalDonations.toLocaleString()}`;
+    document.getElementById('totalRecipients').textContent = data.totalRecipients.toLocaleString();
+    document.getElementById('verifiedTransactions').textContent = data.verifiedTransactions.toLocaleString();
+    document.getElementById('successRate').textContent = `${data.successRate}%`;
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    fetchRecipients();
+    fetchDistributionHistory();
+    updateStats();
+});
+</script>
+</body>
+</html>
