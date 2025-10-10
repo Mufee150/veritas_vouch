@@ -1,116 +1,122 @@
-# Veritas Vouch
+VERITAS_VOUCH
 
-Veritas Vouch is a transparent aid distribution platform with biometric identity verification. The application enables humanitarian organizations to efficiently register recipients, distribute aid, track donations, and provide proof-of-impact verification.
+A comprehensive platform for managing humanitarian aid distribution with role-based access control
+🌟 Overview
 
-## Features
+The Aid Distribution System is a modern web application designed to streamline humanitarian aid distribution processes. It provides a secure, role-based platform where administrators can manage aid programs, donors can contribute funds and track their impact, and recipients can apply for assistance with proper documentation.
+🚀 Live Demo
 
-- **Biometric Recipient Registration** - Securely register aid recipients with biometric verification
-- **Aid Distribution Management** - Distribute and track aid packages to registered recipients
-- **Donation Tracking** - Record and monitor donations to specific campaigns
-- **Merchant Verification** - Verify aid recipients' identities during aid redemption
-- **Proof-of-Impact** - Generate transparent impact receipts for donors and stakeholders
+demo video link
 
-## Getting Started
+View Live Application Link
+✨ Features
+🔐 Role-Based Access Control
 
-### Prerequisites
+    Admin Dashboard: Complete system oversight and management
+    Donor Portal: Donation tracking and impact monitoring
+    Recipient Interface: Aid application and status tracking
 
-- [Node.js](https://nodejs.org/) (v16 or newer)
-- npm (included with Node.js)
+📊 Core Functionality
 
-### Installation
+    Application Management: Submit, review, and track aid applications
+    Donation Tracking: Monitor contributions and fund allocation
+    Document Verification: Secure document upload and validation
+    Real-time Notifications: Stay updated on application status
+    Analytics Dashboard: Comprehensive reporting and insights
 
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/Mufee150/veritas_vouch.git
-   cd veritas_vouch
-   ```
+🛡️ Security Features
 
-2. Install backend dependencies:
-   ```bash
-   cd backend
-   npm install
-   ```
+    Secure authentication system
+    Role-based route protection
+    Document encryption and secure storage
+    Audit trail for all transactions
 
-### Running the Application
+🎯 Quick Start (Demo Mode)
 
-1. Start the backend server (from the backend directory):
-   ```bash
-   npm start
-   ```
-   The server will run at http://localhost:5000.
+The application includes a demo authentication system for easy testing:
+Demo Login Credentials
+Role 	Email 	Password 	Access Level
+Admin 	admin@demo.com 	admin123 	Full system access
+Donor 	donor@demo.com 	donor123 	Donation management
+Recipient 	recipient@demo.com 	recipient123 	Aid applications
+One-Click Demo Login
 
-2. Open your browser and navigate to:
-   ```
-   http://localhost:5000
-   ```
+The login page includes quick demo buttons for instant access to each role without entering credentials.
+🛠️ Technology Stack
 
-## API Endpoints
+    Frontend: Next.js 14, React, TypeScript
+    Styling: Tailwind CSS, shadcn/ui components
+    Backend: Next.js API Routes
+    Database: Supabase (PostgreSQL)
+    Authentication: Custom demo authentication system
+    Deployment: Vercel
 
-### Recipients
+📱 User Roles & Capabilities
+👨‍💼 Administrator
 
-- `GET /recipients` - Get all registered recipients
-- `POST /recipients` - Register a new recipient
-  ```json
-  {
-    "name": "Recipient Name",
-    "location": "Current Location",
-    "contact": "Emergency Contact",
-    "biometricId": "Biometric ID"
-  }
-  ```
+    Review and approve/reject aid applications
+    Manage donor contributions and fund allocation
+    Generate comprehensive reports and analytics
+    Oversee system users and permissions
+    Monitor application workflows
 
-### Aid Distribution
+💝 Donor
 
-- `GET /distributions` - Get latest 10 distributions
-- `POST /distributions` - Distribute aid
-  ```json
-  {
-    "recipientId": "RCP-12345",
-    "aidType": "food",
-    "aidName": "Food Package",
-    "quantity": 1,
-    "totalValue": 25,
-    "agentName": "Distribution Agent"
-  }
-  ```
+    Make secure donations to aid programs
+    Track donation history and impact
+    View fund utilization reports
+    Receive updates on supported recipients
+    Access donation tax documentation
 
-### Donations
+🙋‍♀️ Recipient
 
-- `POST /donations` - Record a donation
-  ```json
-  {
-    "donorName": "Donor Name",
-    "amount": 100,
-    "campaign": "General Relief Fund"
-  }
-  ```
+    Submit aid applications with required documentation
+    Upload supporting documents securely
+    Track application status in real-time
+    Receive notifications on application updates
+    Access approved aid information
 
-### Verification
+🏗️ Project Structure
 
-- `POST /verify-transaction` - Verify aid transaction
-  ```json
-  {
-    "recipientId": "RCP-12345",
-    "biometricId": "BIO-12345",
-    "transactionId": "TXN-12345"
-  }
-  ```
+``` aid-distribution-system/ ├── app/ # Next.js app directory │ ├── admin/ # Admin dashboard pages │ ├── donor/ # Donor portal pages │ ├── recipient/ # Recipient interface pages │ ├── auth/ # Authentication pages │ └── api/ # API routes ├── components/ # Reusable UI components │ ├── ui/ # shadcn/ui components │ ├── auth/ # Authentication components │ └── layout/ # Layout components ├── lib/ # Utility functions and configurations ├── scripts/ # Database scripts and migrations └── public/ # Static assets ```
+🔧 Development Setup
 
-- `GET /proof-of-impact/:transactionId` - Get proof of impact for a specific transaction
+Clone the repository ```bash git clone https://github.com/your-username/aid-distribution-system.git cd aid-distribution-system ```
 
-### Statistics
+Install dependencies ```bash npm install ```
 
-- `GET /stats` - Get system statistics
-  - Returns: `totalDonations`, `totalRecipients`, `activeAids`, `verifiedTransactions`, `successRate`
+Set up environment variables ```bash cp .env.example .env.local
+Add your Supabase credentials
 
-## Data Storage
+    ```
 
-This application currently uses in-memory storage. Data will be reset when the server restarts. For production use, a persistent database should be implemented.
+    Run the development server ```bash npm run dev ```
 
-## License
+    Open your browser Navigate to http://localhost:3000
 
-ISC
+🗄️ Database Setup
 
-## Contributing
+The application includes SQL scripts for database initialization:
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+```bash
+Run the database setup scripts in order
+
+scripts/001_create_users_and_profiles.sql scripts/002_create_applications.sql scripts/003_create_donations.sql
+... additional migration scripts
+
+```
+🚀 Deployment
+
+This project is configured for seamless deployment on Vercel:
+
+    Connect your GitHub repository to Vercel
+    Configure environment variables in Vercel dashboard
+    Deploy automatically on every push to main branch
+
+🤝 Contributing
+
+    Fork the repository
+    Create a feature branch (git checkout -b feature/amazing-feature)
+    Commit your changes (git commit -m 'Add amazing feature')
+    Push to the branch (git push origin feature/amazing-feature)
+    Open a Pull Request
